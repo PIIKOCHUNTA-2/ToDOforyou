@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="カレンダーで予定を確認できるシンプルなToDoアプリです。">
+  <title>予定管理 | ToDo</title>
+  <link rel="icon" href="image/todo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <img class="app-icon" src="image/todo.svg" alt="" width="44" height="44">
+        <div>
+          <p class="eyebrow">PERSONAL PLANNER</p>
+          <h1>予定管理</h1>
+        </div>
+      </div>
+      <p class="header-date" id="header-date"></p>
+    </header>
+
+    <main class="workspace">
+      <aside class="calendar-panel" aria-labelledby="calendar-title">
+        <div class="panel-heading calendar-heading">
+          <div>
+            <p class="eyebrow">SCHEDULE</p>
+            <h2 id="calendar-title">カレンダー</h2>
+          </div>
+          <button class="today-button" id="today-button" type="button">今日</button>
+        </div>
+
+        <div class="calendar-navigation">
+          <button class="month-nav" id="prev-month" type="button" aria-label="前の月へ">‹</button>
+          <h3 class="month-label" id="month-label" aria-live="polite"></h3>
+          <button class="month-nav" id="next-month" type="button" aria-label="次の月へ">›</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-weekdays" aria-hidden="true"></div>
+        <div class="calendar-grid calendar-days" id="calendar-days" role="group" aria-label="日付を選択"></div>
+
+        <div class="calendar-legend">
+          <span><i class="legend-dot legend-today"></i>今日</span>
+          <span><i class="legend-dot legend-has-tasks"></i>予定あり</span>
+        </div>
+
+        <div class="selected-date-card">
+          <span class="selected-date-caption">選択中の日付</span>
+          <strong id="selected-date-label"></strong>
+          <span class="selected-date-count" id="selected-date-count"></span>
+        </div>
+      </aside>
+
+      <section class="main-panel" aria-label="ToDo管理">
+        <section class="overview" aria-label="タスクの状況">
+          <article class="stat-card stat-total">
+            <span class="stat-label">登録タスク</span>
+            <strong class="stat-value" id="total-count">0</strong>
+            <span class="stat-footnote">すべてのタスク</span>
+          </article>
+          <article class="stat-card stat-open">
+            <span class="stat-label">未完了</span>
+            <strong class="stat-value" id="remaining-count">0</strong>
+            <span class="stat-footnote">これから取り組む予定</span>
+          </article>
+          <article class="stat-card stat-done">
+            <span class="stat-label">完了</span>
+            <strong class="stat-value" id="completed-count">0</strong>
+            <span class="stat-footnote">完了したタスク</span>
+          </article>
+        </section>
+
+        <section class="form-panel" aria-labelledby="form-title">
+          <div class="panel-heading form-heading">
+            <div>
+              <p class="eyebrow">NEW TASK</p>
+              <h2 id="form-title">予定を追加</h2>
+            </div>
+            <span class="form-hint">日付を選ぶとカレンダーに反映されます</span>
+          </div>
+          <form class="todo-form" id="todo-form">
+            <div class="input-field task-field">
+              <label for="todo-input">予定・タスク名</label>
+              <input
+                id="todo-input"
+                name="task"
+                type="text"
+                placeholder="例：週次ミーティングの資料を作成"
+                maxlength="160"
+                autocomplete="off"
+                required
+              >
+            </div>
+            <div class="input-field date-field">
+              <label for="todo-date">日付</label>
+              <input id="todo-date" name="date" type="date">
+            </div>
+            <button class="add-button" type="submit">
+              <span class="add-symbol" aria-hidden="true">＋</span>
+              <span>追加する</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="tasks-panel" aria-labelledby="tasks-title">
+          <div class="tasks-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR TASKS</p>
+                <h2 id="tasks-title">タスク一覧</h2>
+              </div>
+              <span class="task-count" id="visible-count">0件</span>
+            </div>
+            <div class="filter-controls" role="group" aria-label="タスクの表示範囲">
+              <button class="filter-button is-active" id="filter-all" type="button" aria-pressed="true">すべて</button>
+              <button class="filter-button" id="filter-date" type="button" aria-pressed="false">選択日のみ</button>
+            </div>
+          </div>
+
+          <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+          <div class="empty-state" id="empty-message" hidden>
+            <div class="empty-icon" aria-hidden="true">✓</div>
+            <p class="empty-title">表示するタスクはありません</p>
+            <p class="empty-description">上のフォームから予定を追加できます。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>予定はこのブラウザ内に保存されます。</span>
+      <span>PERSONAL PLANNER</span>
+    </footer>
+  </div>
+</body>
+</html>
